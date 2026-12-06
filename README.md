@@ -1,6 +1,8 @@
 # Canton Governance Bot
 
-Open-source alerts for Canton Network governance, in one feed:
+Open-source alerts for Canton Network governance, in one feed.
+
+**Live channel: [t.me/canton_gov_alerts](https://t.me/canton_gov_alerts)**
 
 - **On-chain votes** of the Global Synchronizer (Super Validator vote requests): new vote, each SV vote cast with the running tally, a reminder 24h before the deadline, and the final result (accepted, rejected, expired) with its effective date.
 - **Canton Development Fund** proposals: new proposal, champion confirmed or needed, committee vote (GitVote) opened and closed, proposal approved.
