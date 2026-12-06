@@ -1,0 +1,7 @@
+.env
+data/
+site/
+demo/site/
+__pycache__/
+*.pyc
+proposal/

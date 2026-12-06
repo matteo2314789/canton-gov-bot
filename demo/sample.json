@@ -1,0 +1,122 @@
+{
+  "_comment": "Sample data for `python -m govbot --demo`. Vote payloads follow the Splice Scan /v1/vote-requests format (Daml template Splice.DsoRules:VoteRequest). SV names are placeholders. IN_6H and IN_5D are replaced with times relative to now.",
+  "steps": [
+    {
+      "label": "Poll 1: first run, the bot only records the open vote (no alert)",
+      "vote_requests": [
+        {
+          "template_id": "Splice.DsoRules:VoteRequest",
+          "contract_id": "00aa01",
+          "created_at": "2026-12-01T10:00:00Z",
+          "created_event_blob": "",
+          "payload": {
+            "dso": "DSO::1220",
+            "requester": "Example-SV-1",
+            "action": {"tag": "ARC_DsoRules", "value": {"dsoAction": {"tag": "SRARC_GrantFeaturedAppRight", "value": {"provider": "example-app::1220"}}}},
+            "reason": {"url": "https://github.com/canton-foundation/canton-dev-fund", "body": "Grant Featured App status to Example App, live on MainNet with 40k monthly transactions."},
+            "voteBefore": "IN_6H",
+            "votes": [
+              ["Example-SV-1", {"sv": "sv1::1220", "accept": true, "reason": {"url": "", "body": ""}, "optCastAt": "2026-12-01T10:00:00Z"}]
+            ],
+            "trackingCid": null,
+            "targetEffectiveAt": null
+          }
+        }
+      ]
+    },
+    {
+      "label": "Poll 2: a new vote opens and an SV votes on the first one",
+      "vote_requests": [
+        {
+          "template_id": "Splice.DsoRules:VoteRequest",
+          "contract_id": "00aa02",
+          "created_at": "2026-12-01T10:00:00Z",
+          "created_event_blob": "",
+          "payload": {
+            "dso": "DSO::1220",
+            "requester": "Example-SV-1",
+            "action": {"tag": "ARC_DsoRules", "value": {"dsoAction": {"tag": "SRARC_GrantFeaturedAppRight", "value": {"provider": "example-app::1220"}}}},
+            "reason": {"url": "https://github.com/canton-foundation/canton-dev-fund", "body": "Grant Featured App status to Example App, live on MainNet with 40k monthly transactions."},
+            "voteBefore": "IN_6H",
+            "votes": [
+              ["Example-SV-1", {"sv": "sv1::1220", "accept": true, "reason": {"url": "", "body": ""}, "optCastAt": "2026-12-01T10:00:00Z"}],
+              ["Example-SV-2", {"sv": "sv2::1220", "accept": true, "reason": {"url": "", "body": "Usage verified."}, "optCastAt": "2026-12-02T09:00:00Z"}]
+            ],
+            "trackingCid": "00aa01",
+            "targetEffectiveAt": null
+          }
+        },
+        {
+          "template_id": "Splice.DsoRules:VoteRequest",
+          "contract_id": "00bb01",
+          "created_at": "2026-12-02T12:00:00Z",
+          "created_event_blob": "",
+          "payload": {
+            "dso": "DSO::1220",
+            "requester": "Example-SV-3",
+            "action": {"tag": "ARC_AmuletRules", "value": {"amuletRulesAction": {"tag": "CRARC_SetConfig", "value": {}}}},
+            "reason": {"url": "https://github.com/canton-foundation/cips", "body": "Implement the traffic fee change approved in a CIP."},
+            "voteBefore": "IN_5D",
+            "votes": [],
+            "trackingCid": null,
+            "targetEffectiveAt": null
+          }
+        }
+      ]
+    },
+    {
+      "label": "Poll 3: the first vote closes (accepted), the second one gets an AGAINST vote",
+      "vote_requests": [
+        {
+          "template_id": "Splice.DsoRules:VoteRequest",
+          "contract_id": "00bb02",
+          "created_at": "2026-12-02T12:00:00Z",
+          "created_event_blob": "",
+          "payload": {
+            "dso": "DSO::1220",
+            "requester": "Example-SV-3",
+            "action": {"tag": "ARC_AmuletRules", "value": {"amuletRulesAction": {"tag": "CRARC_SetConfig", "value": {}}}},
+            "reason": {"url": "https://github.com/canton-foundation/cips", "body": "Implement the traffic fee change approved in a CIP."},
+            "voteBefore": "IN_5D",
+            "votes": [
+              ["Example-SV-2", {"sv": "sv2::1220", "accept": false, "reason": {"url": "", "body": "Needs more data."}, "optCastAt": "2026-12-03T08:00:00Z"}]
+            ],
+            "trackingCid": "00bb01",
+            "targetEffectiveAt": null
+          }
+        }
+      ],
+      "vote_results": [
+        {
+          "record_time": "2026-12-03T07:00:00Z",
+          "synchronizer_id": "global-domain::1220",
+          "update_id": "1220ff",
+          "event_number": 0,
+          "dso_rules_contract_id": "00dd01",
+          "vote_result": {
+            "request": {
+              "requester": "Example-SV-1",
+              "trackingCid": "00aa01",
+              "votes": [
+                ["Example-SV-1", {"accept": true}],
+                ["Example-SV-2", {"accept": true}],
+                ["Example-SV-3", {"accept": true}],
+                ["Example-SV-4", {"accept": false}]
+              ]
+            },
+            "completedAt": "2026-12-03T07:00:00Z",
+            "offboardedVoters": [],
+            "abstainingSvs": [],
+            "outcome": {"tag": "VRO_Accepted", "value": {"effectiveAt": "2026-12-03T07:00:00Z"}}
+          }
+        }
+      ]
+    }
+  ],
+  "github_events": [
+    {"source": "devfund", "type": "new", "number": 1345, "title": "Proposal: Canton Execution Evidence & Recovery Toolkit (RFP 27)", "url": "https://github.com/canton-foundation/canton-dev-fund/pull/1345", "author": "example-author"},
+    {"source": "devfund", "type": "label", "label": "champion-confirmed", "number": 1067, "title": "Proposal: Rütli, open-source threshold key management for Canton node", "url": "https://github.com/canton-foundation/canton-dev-fund/pull/1067", "author": "example-author"},
+    {"source": "devfund", "type": "label", "label": "gitvote/open", "number": 1170, "title": "Proposal: Canton DevStudio, A Browser-Based Development Playground", "url": "https://github.com/canton-foundation/canton-dev-fund/pull/1170", "author": "example-author"},
+    {"source": "cips", "type": "new", "number": 305, "title": "Proposal: Token Package Discovery", "url": "https://github.com/canton-foundation/cips/pull/305", "author": "example-author"}
+  ]
+}
